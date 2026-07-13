@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edinburgh Day Trip · Tue 14 July 2026</title>
+<style>
+  :root{
+    --navy:#1f3a5f; --navy2:#2c5282; --gold:#c8a24a; --ink:#1a2233;
+    --paper:#f7f4ee; --card:#ffffff; --muted:#5b6472; --line:#e4e0d6;
+    --thistle:#6b4e8c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--paper); line-height:1.55;
+  }
+  a{color:var(--navy2)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  /* ---- hero ---- */
+  header.hero{
+    background:linear-gradient(160deg,#1f3a5f 0%,#2c5282 60%,#3a6ea5 100%);
+    color:#fff; padding:56px 0 46px; text-align:center; position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 80% -10%, rgba(200,162,74,.35), transparent 45%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .kicker{letter-spacing:3px;text-transform:uppercase;font-size:13px;color:var(--gold);font-weight:700}
+  header.hero h1{font-size:clamp(32px,6vw,52px);margin:8px 0 6px;font-weight:800;letter-spacing:-1px}
+  .hero .sub{font-size:18px;opacity:.92}
+  .hero .facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;backdrop-filter:blur(3px)}
+
+  /* ---- top CTA bar ---- */
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+    padding:12px 20px;border-radius:12px;font-size:15px;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--gold);color:#3a2d06;box-shadow:0 6px 18px rgba(200,162,74,.35)}
+  .btn-dark{background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(31,58,95,.3)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+
+  section{padding:34px 0 6px}
+  h2{font-size:26px;color:var(--navy);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2 .ico{font-size:24px}
+  .lead{color:var(--muted);margin-bottom:18px;max-width:70ch}
+
+  /* ---- trains ---- */
+  .trains{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.trains{grid-template-columns:1fr}}
+  .train-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
+    box-shadow:0 2px 10px rgba(20,30,50,.05)}
+  .train-card .tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+  .route{display:flex;align-items:center;gap:12px;margin:10px 0 6px;font-weight:800;font-size:20px;color:var(--navy)}
+  .route .arrow{color:var(--gold)}
+  .train-card .meta{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .note-box{background:#fff8e6;border:1px solid #eddca0;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px}
+  .note-box b{color:#8a6d1f}
+
+  /* ---- timeline ---- */
+  .timeline{position:relative;margin-top:8px;padding-left:8px}
+  .item{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:start}
+  .item:last-child{border-bottom:none}
+  .time{font-weight:800;color:var(--navy);font-size:15px;background:#eef3f9;border-radius:10px;
+    padding:6px 8px;text-align:center;align-self:start}
+  .act h3{font-size:18px;margin-bottom:3px}
+  .act p{color:var(--muted);font-size:15px}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .pill.free{background:#e7f6ec;color:#1f7a44}
+  .pill.cost{background:#fdeef0;color:#a4243d}
+  .pill.book{background:#efeaf7;color:var(--thistle)}
+  .inline-link{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none;color:var(--navy2)}
+  .inline-link:hover{text-decoration:underline}
+
+  .swap{background:#fff3e6;border:1px solid #f0d3a8;border-radius:14px;padding:16px 18px;margin-top:18px}
+  .swap b{color:#b54708}
+
+  /* ---- food ---- */
+  .food{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:640px){.food{grid-template-columns:1fr}}
+  .dish{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(20,30,50,.04)}
+  .dish .meal{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+  .dish h3{font-size:18px;margin:4px 0 2px;color:var(--navy)}
+  .dish .price{float:right;font-weight:800;color:var(--thistle)}
+  .dish p{color:var(--muted);font-size:14px;flex:1;margin:6px 0 12px}
+
+  .tips{background:var(--navy);color:#eaf0f7;border-radius:16px;padding:24px 26px;margin:30px 0}
+  .tips h2{color:#fff}
+  .tips ul{list-style:none;margin-top:10px}
+  .tips li{padding:7px 0 7px 26px;position:relative}
+  .tips li::before{content:"›";position:absolute;left:6px;color:var(--gold);font-weight:800}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 0 40px}
+  footer a{color:var(--navy2)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">A Day Trip From Newcastle</div>
+    <h1>Edinburgh</h1>
+    <div class="sub">Tuesday 14 July 2026 · a group of 7</div>
+    <div class="facts">
+      <span class="chip">🚆 08:30 out · 18:48 back</span>
+      <span class="chip">🏰 Castle · Old Town · Calton Hill</span>
+      <span class="chip">🍽️ Lunch &amp; dinner in the city</span>
+      <span class="chip">🏠 Home by ~8:15pm</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://www.lner.co.uk/routes/newcastle-to-edinburgh-trains/" target="_blank" rel="noopener">🎟️ Buy train tickets</a>
+      <a class="btn btn-dark" href="https://www.edinburghcastle.scot/" target="_blank" rel="noopener">🏰 Book the Castle</a>
+      <a class="btn btn-ghost" href="https://www.realmarykingsclose.com/" target="_blank" rel="noopener">👻 Book Mary King's Close</a>
+      <a class="btn btn-ghost" href="Edinburgh_Day_Trip.xlsx" download>⬇️ Download the spreadsheet</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- TRAINS -->
+  <section id="trains">
+    <h2><span class="ico">🚆</span> The Trains</h2>
+    <p class="lead">Newcastle Central to Edinburgh Waverley, about 1h30 each way. Both stations are dead central, so no transfers. Times below are the typical pattern, confirm exact times when you book.</p>
+    <div class="trains">
+      <div class="train-card">
+        <div class="tag">Outbound</div>
+        <div class="route">08:30 <span class="arrow">→</span> 10:00</div>
+        <div class="meta">Newcastle Central → Edinburgh Waverley · LNER<br>Prefer more time? Take 08:00 → 09:30.</div>
+        <a class="btn btn-ghost" href="https://www.lner.co.uk/travel-information/live-train-times/depart/ncl/edb/" target="_blank" rel="noopener">Live departures →</a>
+      </div>
+      <div class="train-card">
+        <div class="tag">Return</div>
+        <div class="route">18:48 <span class="arrow">→</span> 20:12</div>
+        <div class="meta">Edinburgh Waverley → Newcastle Central · LNER<br>Home ~8:15pm. Next option 19:00 → 20:30.</div>
+        <a class="btn btn-ghost" href="https://www.lner.co.uk/travel-information/live-train-times/depart/edb/ncl/" target="_blank" rel="noopener">Live departures →</a>
+      </div>
+    </div>
+    <div class="note-box">
+      <b>Booking 7 people (do it tonight):</b> book everyone on one transaction so you sit together.
+      Ask for <b>GroupSave</b> (3–9 people, up to ~34% off Off-Peak fares) and compare it against 7&times; Advance singles.
+      Also check <a href="https://www.lumo.co.uk/" target="_blank" rel="noopener">Lumo</a>, often cheaper on this route.
+      Rough budget ~£30–55pp return.
+    </div>
+  </section>
+
+  <!-- ITINERARY -->
+  <section id="plan">
+    <h2><span class="ico">🗺️</span> The Day, Hour by Hour</h2>
+    <p class="lead">Everything is walkable from Waverley. <b>Pre-book tonight:</b> Edinburgh Castle (~10:30 slot) and The Real Mary King's Close (~14:45).</p>
+    <div class="timeline">
+
+      <div class="item"><div class="time">10:00</div><div class="act">
+        <h3>Arrive Edinburgh Waverley</h3>
+        <p>Regroup, quick coffee, then walk up to the Royal Mile toward the Castle (~10–15 min uphill).</p>
+      </div></div>
+
+      <div class="item"><div class="time">10:30<br>–12:15</div><div class="act">
+        <h3>Edinburgh Castle <span class="pill cost">~£19.50</span> <span class="pill book">pre-book</span></h3>
+        <p>Crown Jewels, the Stone of Destiny, St Margaret's Chapel, and the ramparts view over the whole city.</p>
+        <a class="inline-link" href="https://www.edinburghcastle.scot/" target="_blank" rel="noopener">🎟️ Book timed entry →</a>
+      </div></div>
+
+      <div class="item"><div class="time">12:15<br>–12:45</div><div class="act">
+        <h3>Victoria Street &amp; Grassmarket <span class="pill free">free</span></h3>
+        <p>Down the Royal Mile, then cut through colourful Victoria Street (the Diagon Alley inspiration) into the Grassmarket.</p>
+        <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Victoria+Street+Edinburgh" target="_blank" rel="noopener">📍 See on map →</a>
+      </div></div>
+
+      <div class="item"><div class="time">12:45<br>–14:00</div><div class="act">
+        <h3>Lunch in the Grassmarket <span class="pill cost">£</span></h3>
+        <p>Wide streets and big pubs that handle a group of 7 well. Picks in the Food section below.</p>
+        <a class="inline-link" href="#food">🍽️ Jump to food picks →</a>
+      </div></div>
+
+      <div class="item"><div class="time">14:00<br>–14:40</div><div class="act">
+        <h3>Greyfriars Kirkyard <span class="pill free">free</span></h3>
+        <p>Greyfriars Bobby statue and the "Tom Riddle" gravestone for the Harry Potter crowd. Quiet and atmospheric.</p>
+        <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Greyfriars+Kirkyard+Edinburgh" target="_blank" rel="noopener">📍 See on map →</a>
+      </div></div>
+
+      <div class="item"><div class="time">14:45<br>–15:45</div><div class="act">
+        <h3>The Real Mary King's Close <span class="pill cost">~£23</span> <span class="pill book">pre-book</span></h3>
+        <p>Guided tour of the buried 17th-century streets hidden under the Royal Mile. Spooky, historical, perfect for a group.</p>
+        <a class="inline-link" href="https://www.realmarykingsclose.com/" target="_blank" rel="noopener">👻 Book the tour →</a>
+      </div></div>
+
+      <div class="item"><div class="time">15:45<br>–16:10</div><div class="act">
+        <h3>St Giles' Cathedral <span class="pill free">free</span></h3>
+        <p>See the Heart of Midlothian mosaic and the Mercat Cross on the way in.</p>
+        <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=St+Giles+Cathedral+Edinburgh" target="_blank" rel="noopener">📍 See on map →</a>
+      </div></div>
+
+      <div class="item"><div class="time">16:10<br>–17:00</div><div class="act">
+        <h3>Calton Hill <span class="pill free">free</span></h3>
+        <p>An easy 10-minute climb for the best panorama in the city, plus the "unfinished Parthenon". Prime group photo.</p>
+        <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Calton+Hill+Edinburgh" target="_blank" rel="noopener">📍 See on map →</a>
+      </div></div>
+
+      <div class="item"><div class="time">17:00<br>–17:15</div><div class="act">
+        <h3>Optional: whisky flight <span class="pill cost">££</span></h3>
+        <p>Scotch Whisky Experience by the castle, or Johnnie Walker Princes Street. Book ahead if you want it.</p>
+        <a class="inline-link" href="https://www.scotchwhiskyexperience.co.uk/" target="_blank" rel="noopener">🥃 Book a tasting →</a>
+      </div></div>
+
+      <div class="item"><div class="time">17:15<br>–18:30</div><div class="act">
+        <h3>Dinner <span class="pill book">book 5:15pm for 7</span></h3>
+        <p>Early enough to make the train comfortably. Picks in the Food section below.</p>
+        <a class="inline-link" href="#food">🍽️ Jump to food picks →</a>
+      </div></div>
+
+      <div class="item"><div class="time">18:35</div><div class="act">
+        <h3>Walk to Waverley</h3>
+        <p>5–10 minutes downhill from most of the Old Town.</p>
+      </div></div>
+
+      <div class="item"><div class="time">18:48</div><div class="act">
+        <h3>Return train to Newcastle</h3>
+        <p>Arrive Newcastle Central ~20:12.</p>
+        <a class="inline-link" href="https://www.lner.co.uk/travel-information/live-train-times/depart/edb/ncl/" target="_blank" rel="noopener">🚆 Return times →</a>
+      </div></div>
+
+    </div>
+    <div class="swap">
+      <b>Ambitious swap:</b> if the group would rather hike than tour, replace Mary King's Close + Calton Hill (2–4pm) with
+      <b>Arthur's Seat</b>, the extinct volcano above the city, a ~1.5–2hr round trip with stunning summit views. Wear real shoes.
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section id="food">
+    <h2><span class="ico">🍽️</span> Where to Eat</h2>
+    <p class="lead">Book a table for 7 today. Aim dinner for ~5:15pm so you make the 18:48 train.</p>
+    <div class="food">
+
+      <div class="dish">
+        <span class="price">£</span><span class="meal">Lunch</span>
+        <h3>Grassmarket pubs</h3>
+        <p>Biddy Mulligans / Maggie Dickson's. Classic pubs, big-group friendly, fish &amp; chips, haggis, burgers.</p>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Grassmarket+pubs+Edinburgh" target="_blank" rel="noopener">📍 Map</a>
+      </div>
+
+      <div class="dish">
+        <span class="price">£</span><span class="meal">Lunch · fast</span>
+        <h3>Oink</h3>
+        <p>Famous hog-roast rolls. Fast and cheap if you want to save time for sightseeing.</p>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Oink+Hog+Roast+Edinburgh" target="_blank" rel="noopener">📍 Map</a>
+      </div>
+
+      <div class="dish">
+        <span class="price">££</span><span class="meal">Dinner · top pick</span>
+        <h3>Dishoom Edinburgh</h3>
+        <p>Buzzy Indian, great for groups, and 2 minutes from Waverley for a clean dash to the train.</p>
+        <a class="btn btn-dark" href="https://www.dishoom.com/edinburgh/" target="_blank" rel="noopener">🍽️ Book</a>
+      </div>
+
+      <div class="dish">
+        <span class="price">£££</span><span class="meal">Dinner · splurge</span>
+        <h3>The Witchery by the Castle</h3>
+        <p>Gothic, dramatic, right by the castle esplanade. Book now, it fills up fast.</p>
+        <a class="btn btn-dark" href="https://www.thewitchery.com/" target="_blank" rel="noopener">🍽️ Book</a>
+      </div>
+
+      <div class="dish">
+        <span class="price">££</span><span class="meal">Dinner · Scottish</span>
+        <h3>Angels with Bagpipes</h3>
+        <p>Modern Scottish on the Royal Mile, comfortable for a group.</p>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Angels+with+Bagpipes+Edinburgh" target="_blank" rel="noopener">📍 Map</a>
+      </div>
+
+      <div class="dish">
+        <span class="price">££</span><span class="meal">Dinner · gastropub</span>
+        <h3>The Devil's Advocate</h3>
+        <p>Tucked off the Royal Mile, great atmosphere and a huge whisky list.</p>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Devils+Advocate+Edinburgh" target="_blank" rel="noopener">📍 Map</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section>
+    <div class="tips">
+      <h2><span class="ico">💡</span> Good to Know</h2>
+      <ul>
+        <li><b>Book tonight:</b> trains, Edinburgh Castle, Mary King's Close, and your dinner table for 7.</li>
+        <li><b>Weather:</b> Edinburgh in July is mild and changeable. Bring a light rain layer and comfy walking shoes for hills and cobbles.</li>
+        <li><b>Money:</b> cards everywhere. Scottish banknotes look different but English notes work fine.</li>
+        <li><b>Bags:</b> Waverley has left-luggage lockers if anyone is carrying much.</li>
+        <li><b>Group of 7:</b> everything takes ~20% longer than you think. If you fall behind, drop Calton Hill first.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made for the trip · Tuesday 14 July 2026 · times are the typical schedule, confirm when booking ·
+  <a href="https://www.lner.co.uk/" target="_blank" rel="noopener">LNER</a>
+</footer>
+
+</body>
+</html>
