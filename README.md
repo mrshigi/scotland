@@ -10,6 +10,6 @@ A single-day trip to Edinburgh from Newcastle for a group of 7, with trains, an 
 - `build_xlsx.py` — regenerates the spreadsheet (`python build_xlsx.py`)
 
 ## The plan in one line
-Train out ~08:30 (Newcastle Central → Edinburgh Waverley), Castle → Old Town → lunch → Mary King's Close → Calton Hill → dinner, return train 18:48, home in Newcastle ~20:12.
+Train out ~08:30 (Newcastle Central → Edinburgh Waverley), Greyfriars first → Mary King's Close → St Giles → lunch → Palace of Holyroodhouse → Calton Hill, return train 17:20, home in Newcastle ~18:50 (dinner back in Newcastle).
 
 _Train times are the typical schedule — confirm exact times when booking._

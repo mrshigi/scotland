@@ -72,8 +72,8 @@ trains = [
     ["Outbound", "08:30  Newcastle Central", "10:00  Edinburgh Waverley", "LNER",
      "~1h30. Or take 08:00 -> 09:30 for more time in the city.",
      ("https://www.lner.co.uk/travel-information/live-train-times/depart/ncl/edb/", "Live times ->")],
-    ["Return", "18:48  Edinburgh Waverley", "20:12  Newcastle Central", "LNER",
-     "Back in Newcastle ~8:15pm. Next option: 19:00 -> 20:30.",
+    ["Return", "17:20  Edinburgh Waverley", "18:50  Newcastle Central", "LNER",
+     "Back in Newcastle ~6:50pm. Earlier train, so dinner is back in Newcastle.",
      ("https://www.lner.co.uk/travel-information/live-train-times/depart/edb/ncl/", "Live times ->")],
     ["BUY TICKETS", "", "", "LNER", "Book all 7 together. Ask for GroupSave (3-9 people, up to ~34% off Off-Peak). Compare vs 7x Advance singles.",
      ("https://www.lner.co.uk/routes/newcastle-to-edinburgh-trains/", "Book on LNER ->")],
@@ -102,7 +102,7 @@ ws2.sheet_view.showGridLines = False
 ws2["A1"] = "Edinburgh - Hour by Hour"
 ws2["A1"].font = TITLE_FONT
 ws2.merge_cells("A1:E1")
-ws2["A2"] = "PRE-BOOK tonight: Edinburgh Castle (~10:30 slot) + The Real Mary King's Close (~14:45). Group of 7 = everything takes 20% longer, drop Calton Hill first if behind."
+ws2["A2"] = "PRE-BOOK tonight: The Real Mary King's Close (~11:15) + Palace of Holyroodhouse (~14:30). Greyfriars is free but numbers are limited, so we do it first. 5:20pm train home = dinner in Newcastle."
 ws2["A2"].font = SUB_FONT
 ws2.merge_cells("A2:E2")
 
@@ -112,26 +112,20 @@ for i, h in enumerate(headers2, 1):
 style_header(ws2, 4, len(headers2))
 
 itin = [
-    ["10:00", "Arrive Edinburgh Waverley", "Regroup, quick coffee, walk up to the Royal Mile toward the Castle (~10-15 min uphill).", "", None],
-    ["10:30-12:15", "Edinburgh Castle", "Crown Jewels, Stone of Destiny, St Margaret's Chapel, ramparts views. PRE-BOOK a ~10:30 entry slot.", "~£19.50",
-     ("https://www.edinburghcastle.scot/", "Book Castle ->")],
-    ["12:15-12:45", "Victoria St & Grassmarket", "Down the Royal Mile, cut through colourful Victoria Street (Diagon Alley vibes) into the Grassmarket.", "Free",
-     ("https://www.google.com/maps/search/?api=1&query=Victoria+Street+Edinburgh", "Map ->")],
-    ["12:45-14:00", "Lunch in the Grassmarket", "Big pubs handle a group of 7 well. See the Food tab for picks.", "£",
-     ("https://www.google.com/maps/search/?api=1&query=Grassmarket+Edinburgh", "Map ->")],
-    ["14:00-14:40", "Greyfriars Kirkyard", "Greyfriars Bobby statue + the 'Tom Riddle' gravestone. Atmospheric and free.", "Free",
+    ["10:00", "Arrive Edinburgh Waverley", "Regroup, quick coffee, then walk up to Greyfriars Kirkyard (~12 min) to beat the crowds.", "", None],
+    ["10:15-11:00", "Greyfriars Kirkyard (go first)", "Greyfriars Bobby statue + the 'Tom Riddle' gravestone. Free, but numbers are limited, so hit it first before the tour crowds.", "Free",
      ("https://www.google.com/maps/search/?api=1&query=Greyfriars+Kirkyard+Edinburgh", "Map ->")],
-    ["14:45-15:45", "The Real Mary King's Close", "Guided tour of buried 17th-century streets under the Royal Mile. PRE-BOOK a ~14:45 slot.", "~£23",
+    ["11:15-12:15", "The Real Mary King's Close", "Guided tour of buried 17th-century streets under the Royal Mile. PRE-BOOK a ~11:15 slot.", "~£23",
      ("https://www.realmarykingsclose.com/", "Book tour ->")],
-    ["15:45-16:10", "St Giles' Cathedral", "Free entry. Heart of Midlothian mosaic + Mercat Cross on the way.", "Free",
+    ["12:15-12:40", "St Giles' Cathedral", "Free entry. Heart of Midlothian mosaic + Mercat Cross on the way.", "Free",
      ("https://www.google.com/maps/search/?api=1&query=St+Giles+Cathedral+Edinburgh", "Map ->")],
-    ["16:10-17:00", "Calton Hill", "Easy 10-min climb, best panorama in the city + the 'unfinished Parthenon'. Prime group photo.", "Free",
+    ["12:45-14:00", "Lunch in the Grassmarket", "Down Victoria Street (Diagon Alley vibes) into the Grassmarket. Big pubs handle a group of 7 well. See the Food tab.", "£",
+     ("https://www.google.com/maps/search/?api=1&query=Grassmarket+Edinburgh", "Map ->")],
+    ["14:30-16:00", "Palace of Holyroodhouse", "The King's official Scottish residence: throne room, Mary Queen of Scots' chambers, ruined abbey. PRE-BOOK a ~14:30 slot.", "~£22",
+     ("https://www.rct.uk/visit/palace-of-holyroodhouse", "Book Holyrood ->")],
+    ["16:15-16:55", "Calton Hill", "Easy 10-min climb, best panorama in the city + the 'unfinished Parthenon'. On the way back to the station.", "Free",
      ("https://www.google.com/maps/search/?api=1&query=Calton+Hill+Edinburgh", "Map ->")],
-    ["17:00-17:15", "Optional whisky flight", "Scotch Whisky Experience (by castle) or Johnnie Walker Princes St. Book ahead if you want it.", "££",
-     ("https://www.scotchwhiskyexperience.co.uk/", "Book ->")],
-    ["17:15-18:30", "Dinner (book 5:15pm for 7)", "Early enough to make the train. See the Food tab for picks.", "££", None],
-    ["18:35", "Walk to Waverley", "5-10 min downhill from the Old Town.", "", None],
-    ["18:48", "Return train to Newcastle", "Arrive Newcastle ~20:12.", "",
+    ["17:20", "Return train to Newcastle", "Walk to Waverley (~10 min), depart 17:20, arrive Newcastle ~18:50. No Edinburgh dinner with this train - eat in Newcastle or grab food for the ride.", "",
      ("https://www.lner.co.uk/travel-information/live-train-times/depart/edb/ncl/", "Return times ->")],
 ]
 r = 5
@@ -147,7 +141,7 @@ finish_rows(ws2, 5, r - 1, len(headers2))
 note_row = r + 1
 ws2.cell(row=note_row, column=1, value="Ambitious swap:").font = Font(bold=True, color="B54708")
 ws2.cell(row=note_row, column=2,
-         value="Replace Mary King's Close + Calton Hill (2-4pm) with Arthur's Seat - the extinct volcano, ~1.5-2hr round trip, stunning summit views. Wear real shoes.")
+         value="Fancy a hike? Swap Calton Hill for Arthur's Seat, the extinct volcano right by Holyrood - a ~1.5-2hr round trip with stunning summit views. Wear real shoes.")
 ws2.merge_cells(start_row=note_row, start_column=2, end_row=note_row, end_column=5)
 ws2.cell(row=note_row, column=2).alignment = WRAP
 for i, w in enumerate([13, 26, 52, 9, 18], 1):
